@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TS SPARK 希沃助手 · 班级日常管理工具</title>
+    <meta name="description" content="TS SPARK（希沃助手）：面向希沃一体机与智慧黑板的班级日常管理工具。一键下课、分贝检测、课堂检测、迟到检测、AI 助手、班级记录仪、上报班主任与 U 盘管理，触屏原生界面，按用户安装无需管理员权限，数据留在本机。">
+    <meta name="theme-color" content="#eaf4ff">
+    <link rel="canonical" href="https://lugui906.github.io/seewo-assistant/">
+    <meta property="og:title" content="TS SPARK 希沃助手 · 班级日常管理工具">
+    <meta property="og:description" content="一键下课、分贝检测、AI 课堂检测、迟到检测、班级记录仪、AI 助手，一块希沃大屏全搞定。">
+    <meta property="og:url" content="https://lugui906.github.io/seewo-assistant/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TS Soft">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "TS SPARK",
+      "alternateName": ["希沃助手", "TS SPARK 希沃助手"],
+      "url": "https://lugui906.github.io/seewo-assistant/",
+      "softwareVersion": "2.3.0",
+      "operatingSystem": "Windows",
+      "applicationCategory": "EducationalApplication",
+      "inLanguage": "zh-CN",
+      "description": "面向希沃一体机与智慧黑板的班级日常管理工具：一键下课、分贝检测、课堂检测、迟到检测、AI 助手、班级记录仪、上报班主任、U 盘管理。",
+      "author": {"@type": "Organization", "name": "TS Soft"},
+      "publisher": {"@type": "Organization", "name": "TS Soft"}
+    }
+    </script>
+    <style>
+        :root {
+            --blue: #2f8bff;
+            --blue-deep: #1565d8;
+            --violet: #7c5cff;
+            --text: #1b2a3c;
+            --text-2: #526379;
+            --muted: #8492a6;
+            --ok: #18a058;
+            --radius: 28px;
+            --font: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+            --mono: "JetBrains Mono", Consolas, "Cascadia Mono", ui-monospace, monospace;
+            --blur: blur(30px) saturate(185%);
+            --blur-soft: blur(18px) saturate(170%);
+            --page-bg:
+                radial-gradient(1100px 700px at 8% -5%, #d6edff 0%, rgba(214, 237, 255, 0) 55%),
+                radial-gradient(1000px 800px at 96% 8%, #ebdeff 0%, rgba(235, 222, 255, 0) 58%),
+                radial-gradient(900px 700px at 45% 105%, #ffe0ee 0%, rgba(255, 224, 238, 0) 60%),
+                linear-gradient(135deg, #f2f8ff 0%, #f5f1ff 48%, #fff3f8 100%);
+            --glass-fill: linear-gradient(145deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.27));
+            --glass-fill-soft: linear-gradient(150deg, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.22));
+            --glass-fill-high: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.4));
+            --glass-border: rgba(255, 255, 255, 0.72);
+            --glass-border-strong: rgba(255, 255, 255, 0.92);
+            --glass-shadow: 0 24px 60px -18px rgba(27, 74, 140, 0.26), 0 2px 8px rgba(27, 74, 140, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.88), inset 0 -1px 0 rgba(255, 255, 255, 0.2);
+            --glass-shadow-soft: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 20px -10px rgba(31, 90, 180, 0.24);
+            --glass-shadow-hover: inset 0 1px 0 #fff, 0 26px 50px -18px rgba(31, 80, 160, 0.38);
+            --divider: rgba(255, 255, 255, 0.48);
+            --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.08) 26%, rgba(255, 255, 255, 0) 55%);
+            --code-bg: rgba(255, 255, 255, 0.55);
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --blue: #66b0ff;
+                --blue-deep: #93c8ff;
+                --violet: #a48cff;
+                --text: #edf3ff;
+                --text-2: #a9b9d2;
+                --muted: #7f90ab;
+                --page-bg:
+                    radial-gradient(1100px 700px at 8% -5%, #16335e 0%, rgba(22, 51, 94, 0) 55%),
+                    radial-gradient(1000px 800px at 96% 8%, #36215f 0%, rgba(54, 33, 95, 0) 58%),
+                    radial-gradient(900px 700px at 45% 105%, #0f2c49 0%, rgba(15, 44, 73, 0) 60%),
+                    linear-gradient(135deg, #070d1a 0%, #0b1122 50%, #0a0f1e 100%);
+                --glass-fill: linear-gradient(145deg, rgba(40, 56, 88, 0.62), rgba(20, 30, 52, 0.42));
+                --glass-fill-soft: linear-gradient(150deg, rgba(38, 54, 86, 0.6), rgba(20, 31, 55, 0.36));
+                --glass-fill-high: linear-gradient(145deg, rgba(56, 76, 116, 0.7), rgba(28, 42, 72, 0.5));
+                --glass-border: rgba(255, 255, 255, 0.15);
+                --glass-border-strong: rgba(255, 255, 255, 0.26);
+                --glass-shadow: 0 26px 60px -18px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+                --glass-shadow-soft: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 10px 24px -12px rgba(0, 0, 0, 0.55);
+                --glass-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 28px 52px -18px rgba(0, 0, 0, 0.7);
+                --divider: rgba(255, 255, 255, 0.1);
+                --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 28%, rgba(255, 255, 255, 0) 55%);
+                --code-bg: rgba(255, 255, 255, 0.07);
+            }
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { height: 100%; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+        body {
+            min-height: 100vh;
+            font-family: var(--font);
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--page-bg);
+            background-attachment: fixed;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        .i {
+            width: 1em; height: 1em;
+            display: inline-block;
+            vertical-align: -0.125em;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex: none;
+        }
+        .spacer { flex: 1; }
+
+        /* ============ 液态背景 ============ */
+        .ambient { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+        .ambient::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            opacity: 0.22;
+            mix-blend-mode: soft-light;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.72;
+            will-change: transform;
+            animation: drift 22s ease-in-out infinite alternate;
+        }
+        .blob.b1 { width: 46vw; height: 46vw; min-width: 440px; min-height: 440px; left: -12vw; top: -16vw; background: radial-gradient(circle at 38% 38%, #8fd0ff 0%, rgba(143, 208, 255, 0) 68%); }
+        .blob.b2 { width: 42vw; height: 42vw; min-width: 400px; min-height: 400px; right: -11vw; top: 4vh; background: radial-gradient(circle at 50% 50%, #c9b5ff 0%, rgba(201, 181, 255, 0) 68%); animation-duration: 26s; animation-delay: -7s; }
+        .blob.b3 { width: 44vw; height: 44vw; min-width: 420px; min-height: 420px; left: 14vw; bottom: -20vw; background: radial-gradient(circle at 50% 50%, #ffb6d7 0%, rgba(255, 182, 215, 0) 68%); animation-duration: 30s; animation-delay: -12s; }
+        .blob.b4 { width: 34vw; height: 34vw; min-width: 320px; min-height: 320px; right: 6vw; bottom: -12vw; background: radial-gradient(circle at 50% 50%, #8ef0e2 0%, rgba(142, 240, 226, 0) 68%); animation-duration: 24s; animation-delay: -3s; }
+        @keyframes drift {
+            0% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(4vw, -3vw, 0) scale(1.08); }
+            100% { transform: translate3d(-3vw, 4vw, 0) scale(0.96); }
+        }
+        @media (prefers-color-scheme: dark) {
+            .blob { opacity: 0.42; filter: blur(95px); }
+        }
+
+        /* ============ 液态玻璃 ============ */
+        .glass {
+            position: relative;
+            background: var(--glass-fill);
+            border: 1px solid var(--glass-border);
+            -webkit-backdrop-filter: var(--blur);
+            backdrop-filter: var(--blur);
+            box-shadow: var(--glass-shadow);
+        }
+        .glass::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            background: var(--sheen);
+            opacity: 0.85;
+        }
+        .glass > * { position: relative; z-index: 1; }
+        @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+            .glass { background: rgba(255, 255, 255, 0.9); }
+            @media (prefers-color-scheme: dark) { .glass { background: rgba(24, 34, 54, 0.94); } }
+        }
+
+        .app { position: relative; z-index: 1; display: flex; flex-direction: column; min-height: 100vh; }
+        .wrap { width: min(1180px, calc(100% - 44px)); margin: 0 auto; }
+
+        /* ============ 顶部栏 ============ */
+        #topbar {
+            position: sticky;
+            top: 14px;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: min(1180px, calc(100% - 44px));
+            margin: 14px auto 0;
+            padding: 10px 12px 10px 20px;
+            border-radius: 999px;
+        }
+        .brand { font-size: 20px; font-weight: 900; letter-spacing: 0.2px; color: var(--text); white-space: nowrap; text-decoration: none; }
+        .brand em {
+            font-style: normal;
+            background: linear-gradient(120deg, #1f7ae0 0%, #4d8dff 40%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        @media (prefers-color-scheme: dark) {
+            .brand em { background-image: linear-gradient(120deg, #6cb4ff 0%, #8ec2ff 40%, #b49cff 100%); }
+        }
+        .brand-sub { padding-left: 10px; border-left: 1px solid var(--divider); font-size: 12px; color: var(--text-2); white-space: nowrap; }
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 15px;
+            border-radius: 999px;
+            font-size: 13px;
+            line-height: 1.2;
+            font-weight: 600;
+            color: var(--text);
+            text-decoration: none;
+            white-space: nowrap;
+            cursor: pointer;
+            background: var(--glass-fill-high);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow-soft);
+            transition: transform .25s ease, color .25s ease, box-shadow .25s ease;
+        }
+        .chip:hover { transform: translateY(-1px); color: var(--blue-deep); box-shadow: inset 0 1px 0 #fff, 0 10px 20px -10px rgba(31, 90, 180, 0.34); }
+        .chip.small { padding: 5px 12px; font-size: 12px; color: var(--text-2); background: var(--glass-fill-soft); }
+
+        /* ============ 按钮 ============ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 11px 20px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 700;
+            line-height: 1.3;
+            text-decoration: none;
+            color: var(--text);
+            cursor: pointer;
+            background: var(--glass-fill-high);
+            border: 1px solid var(--glass-border-strong);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 8px 18px -8px rgba(31, 90, 180, 0.3);
+            transition: transform .25s ease, box-shadow .25s ease, filter .25s ease, color .25s ease;
+            white-space: nowrap;
+        }
+        .btn:hover { transform: translateY(-2px); color: var(--blue-deep); box-shadow: inset 0 1px 0 #fff, 0 14px 26px -10px rgba(31, 90, 180, 0.4); }
+        .btn.primary {
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.45);
+            background: linear-gradient(135deg, #3f9bff 0%, #257fe8 45%, #5d6bf2 100%);
+            box-shadow: 0 10px 24px -8px rgba(35, 110, 235, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(0, 40, 120, 0.18);
+            text-shadow: 0 1px 2px rgba(0, 40, 120, 0.25);
+        }
+        .btn.primary:hover { color: #fff; filter: brightness(1.06) saturate(1.08); box-shadow: 0 16px 32px -8px rgba(35, 110, 235, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.62); }
+
+        /* ============ 欢迎区 ============ */
+        .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; align-items: center; gap: 40px; padding: 70px 0 44px; }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: var(--text-2);
+            background: var(--glass-fill);
+            border: 1px solid var(--glass-border);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 10px 24px -10px rgba(31, 90, 180, 0.3);
+        }
+        .hero-badge .i { width: 14px; height: 14px; color: var(--blue); }
+        .hero h1 {
+            font-size: clamp(42px, 6vw, 72px);
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -1.5px;
+            color: var(--text);
+        }
+        .hero h1 em {
+            font-style: normal;
+            background: linear-gradient(120deg, #1f7ae0 0%, #4d8dff 35%, #8b5cf6 70%, #ec6fb5 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 10px 24px rgba(80, 110, 230, 0.25));
+        }
+        @media (prefers-color-scheme: dark) {
+            .hero h1 em { background-image: linear-gradient(120deg, #6cb4ff 0%, #8ec2ff 35%, #b49cff 70%, #ff9ccc 100%); }
+        }
+        .hero-sub { margin-top: 16px; font-size: 16px; line-height: 1.9; color: var(--text-2); max-width: 560px; }
+        .hero-meta { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-2);
+            background: var(--glass-fill-soft);
+            border: 1px solid var(--glass-border);
+        }
+        .pill .i { width: 13px; height: 13px; color: var(--ok); }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+        .hero-actions .btn { padding: 13px 24px; font-size: 14px; }
+
+        /* ============ 大屏演示窗口 ============ */
+        .stage { perspective: 1400px; }
+        .screen {
+            position: relative;
+            padding: 14px;
+            border-radius: 26px;
+            background: linear-gradient(150deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.28));
+            border: 1px solid var(--glass-border-strong);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            backdrop-filter: blur(24px) saturate(180%);
+            box-shadow: 0 30px 70px -24px rgba(24, 70, 140, 0.42), inset 0 1px 0 #fff;
+            transform: rotateY(-4deg) rotateX(2deg);
+            transition: transform .5s cubic-bezier(.2, .8, .2, 1);
+        }
+        .screen:hover { transform: rotateY(0) rotateX(0); }
+        @media (prefers-color-scheme: dark) {
+            .screen { background: linear-gradient(150deg, rgba(50, 68, 104, 0.72), rgba(22, 32, 56, 0.5)); box-shadow: 0 30px 70px -24px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.18); }
+        }
+        .screen-bar { display: flex; align-items: center; gap: 8px; padding: 4px 8px 12px; font-size: 12px; color: var(--text-2); font-family: var(--mono); }
+        .screen-bar .dot3 { width: 9px; height: 9px; border-radius: 50%; background: #ff6b6b; box-shadow: 12px 0 0 #ffc44d, 24px 0 0 #45d07a; margin-right: 26px; }
+        .screen-body {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            padding: 14px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.42);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+        @media (prefers-color-scheme: dark) {
+            .screen-body { background: rgba(12, 20, 36, 0.5); border-color: rgba(255, 255, 255, 0.1); }
+        }
+        .tile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 14px 6px;
+            border-radius: 14px;
+            background: var(--glass-fill-high);
+            border: 1px solid var(--glass-border);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 6px 14px -8px rgba(31, 90, 180, 0.35);
+            text-align: center;
+            min-height: 78px;
+        }
+        .tile .i { width: 24px; height: 24px; color: var(--blue-deep); }
+        .tile b { font-size: 11.5px; font-weight: 700; color: var(--text); white-space: nowrap; }
+        .tile.hot .i { color: #fff; }
+        .tile.hot .ico {
+            display: grid;
+            place-items: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 11px;
+            background: linear-gradient(140deg, #4da3ff, #6d5cf5);
+            box-shadow: 0 8px 16px -6px rgba(80, 110, 240, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+        }
+        .screen-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 12px;
+            padding: 0 6px;
+            font-size: 11.5px;
+            color: var(--text-2);
+        }
+        .screen-foot .state { display: inline-flex; align-items: center; gap: 6px; }
+        .screen-foot .led { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15), 0 0 10px rgba(22, 163, 74, 0.65); }
+
+        /* ============ 数字条 ============ */
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 8px 0 40px; }
+        .stat { padding: 20px 18px; border-radius: 20px; text-align: center; }
+        .stat b {
+            display: block;
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            background: linear-gradient(120deg, #1f7ae0, #7c5cff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .stat span { font-size: 12.5px; color: var(--text-2); }
+
+        /* ============ 区块 ============ */
+        .block { margin-bottom: 26px; border-radius: var(--radius); overflow: hidden; scroll-margin-top: 96px; }
+        .block-head { display: flex; align-items: center; gap: 9px; padding: 20px 26px 0; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; color: var(--text-2); }
+        .block-head .i { width: 15px; height: 15px; color: var(--blue); }
+        .block-head h2 { font-size: 22px; font-weight: 900; letter-spacing: 0.2px; color: var(--text); }
+        .block-lead { padding: 6px 26px 0; font-size: 14px; color: var(--text-2); }
+        .block-body { padding: 20px 26px 26px; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+        .card {
+            --mx: 50%;
+            --my: 0%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 22px;
+            border-radius: 22px;
+            overflow: hidden;
+            background: var(--glass-fill-soft);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow-soft);
+            transition: transform .4s cubic-bezier(.2, .8, .2, 1), box-shadow .4s ease, border-color .4s ease;
+        }
+        .card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: var(--sheen); opacity: .8; }
+        .card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            background: radial-gradient(320px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 62%);
+            opacity: 0;
+            transition: opacity .32s ease;
+            mix-blend-mode: soft-light;
+        }
+        .card:hover { transform: translateY(-6px) scale(1.012); border-color: var(--glass-border-strong); box-shadow: var(--glass-shadow-hover); }
+        .card:hover::after { opacity: 1; }
+        .card > * { position: relative; z-index: 1; }
+        .card.featured { background: linear-gradient(150deg, rgba(255, 255, 255, 0.68), rgba(214, 235, 255, 0.32)); }
+        @media (prefers-color-scheme: dark) {
+            .card.featured { background: linear-gradient(150deg, rgba(62, 84, 124, 0.62), rgba(78, 70, 148, 0.42)); }
+        }
+        .card .icon {
+            display: grid;
+            place-items: center;
+            width: 46px;
+            height: 46px;
+            margin-bottom: 14px;
+            border-radius: 15px;
+            color: var(--blue-deep);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.42));
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 8px 18px -6px rgba(31, 90, 180, 0.28), inset 0 1px 0 #fff;
+        }
+        @media (prefers-color-scheme: dark) {
+            .card .icon { background: linear-gradient(145deg, rgba(70, 94, 138, 0.7), rgba(34, 48, 80, 0.5)); border-color: rgba(255, 255, 255, 0.2); box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.18); }
+        }
+        .card.featured .icon {
+            color: #fff;
+            background: linear-gradient(145deg, #4da3ff, #6d5cf5);
+            border-color: rgba(255, 255, 255, 0.55);
+            box-shadow: 0 10px 22px -6px rgba(80, 110, 240, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+        }
+        .card .icon .i { width: 22px; height: 22px; }
+        .card h3 { margin-bottom: 8px; font-size: 16.5px; font-weight: 800; color: var(--text); }
+        .card p { font-size: 13.5px; line-height: 1.8; color: var(--text-2); }
+        .card ul { margin-top: 10px; display: grid; gap: 6px; list-style: none; }
+        .card li { position: relative; padding-left: 16px; font-size: 13px; line-height: 1.7; color: var(--text-2); }
+        .card li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: linear-gradient(135deg, #4da3ff, #6d5cf5); }
+
+        /* ============ 安装 ============ */
+        .install { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 28px; align-items: center; }
+        .steps { display: grid; gap: 12px; list-style: none; }
+        .steps li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 13px 15px;
+            border-radius: 16px;
+            background: var(--glass-fill-soft);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow-soft);
+            font-size: 13.5px;
+            color: var(--text);
+        }
+        .steps .num {
+            display: grid;
+            place-items: center;
+            flex: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: 800;
+            color: #fff;
+            background: linear-gradient(135deg, #4da3ff, #5d6bf2);
+            box-shadow: 0 4px 10px -3px rgba(60, 110, 230, 0.6);
+        }
+        .steps small { display: block; margin-top: 2px; font-size: 12px; color: var(--text-2); }
+        .code {
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            font-family: var(--mono);
+            font-size: 12px;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--code-bg);
+            border: 1px solid var(--glass-border);
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+        .dl-card { padding: 24px; border-radius: 22px; background: var(--glass-fill-soft); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow-soft); }
+        .dl-card h3 { font-size: 18px; font-weight: 900; margin-bottom: 6px; }
+        .dl-card p { font-size: 13px; line-height: 1.8; color: var(--text-2); margin-bottom: 14px; }
+        .dl-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+        .dl-meta div { padding: 11px 13px; border-radius: 13px; background: rgba(255, 255, 255, 0.42); border: 1px solid var(--glass-border); }
+        @media (prefers-color-scheme: dark) { .dl-meta div { background: rgba(255, 255, 255, 0.06); } }
+        .dl-meta span { display: block; font-size: 11px; color: var(--muted); }
+        .dl-meta b { font-size: 13px; color: var(--text); }
+
+        /* ============ 隐私 ============ */
+        .note {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-top: 16px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            font-size: 12.5px;
+            line-height: 1.75;
+            color: var(--text-2);
+            background: rgba(24, 160, 88, 0.08);
+            border: 1px solid rgba(24, 160, 88, 0.22);
+        }
+        .note .i { width: 16px; height: 16px; color: var(--ok); margin-top: 3px; }
+
+        /* ============ 友情链接 ============ */
+        .friend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+        .friend {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 13px 15px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: var(--text);
+            background: var(--glass-fill-soft);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow-soft);
+            transition: transform .25s ease, box-shadow .25s ease, color .25s ease;
+        }
+        .friend:hover { transform: translateY(-3px); color: var(--blue-deep); box-shadow: var(--glass-shadow-hover); }
+        .friend .fi {
+            display: grid;
+            place-items: center;
+            flex: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 900;
+            color: #fff;
+            background: linear-gradient(140deg, #4da3ff, #6d5cf5);
+            box-shadow: 0 6px 12px -5px rgba(80, 110, 240, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        }
+        .friend b { display: block; font-size: 13.5px; font-weight: 800; }
+        .friend small { display: block; font-size: 11.5px; color: var(--muted); }
+        .friend .arrow { margin-left: auto; color: var(--blue); font-weight: 800; }
+
+        /* ============ 页脚 ============ */
+        footer { margin: 34px 0 0; border-radius: var(--radius) var(--radius) 0 0; overflow: hidden; }
+        .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 24px 28px; }
+        .foot p { font-size: 12.5px; color: var(--text-2); line-height: 1.8; }
+        .foot a { color: var(--text-2); text-decoration: none; }
+        .foot a:hover { color: var(--blue-deep); }
+        .foot-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; }
+
+        /* ============ 入场 ============ */
+        .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .8, .2, 1); }
+        .reveal.in { opacity: 1; transform: none; }
+
+        /* ============ 响应式 ============ */
+        @media (max-width: 960px) {
+            .hero { grid-template-columns: 1fr; gap: 34px; padding: 52px 0 36px; }
+            .screen { transform: none; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .install { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 680px) {
+            #topbar { top: 10px; width: calc(100% - 24px); margin-top: 10px; padding: 9px 10px 9px 16px; }
+            .brand { font-size: 18px; }
+            .brand-sub { display: none; }
+            .chip { padding: 7px 11px; font-size: 12px; }
+            .wrap { width: calc(100% - 28px); }
+            .hero { padding: 42px 0 30px; }
+            .hero-sub { font-size: 14.5px; }
+            .hero-actions .btn { flex: 1 1 auto; }
+            .screen-body { grid-template-columns: repeat(4, 1fr); gap: 7px; padding: 10px; }
+            .tile { padding: 10px 3px; min-height: 68px; gap: 5px; }
+            .tile .i { width: 20px; height: 20px; }
+            .tile b { font-size: 10px; }
+            .tile.hot .ico { width: 28px; height: 28px; }
+            .block-head { padding: 18px 18px 0; }
+            .block-lead { padding: 6px 18px 0; }
+            .block-body { padding: 16px 18px 20px; }
+            .foot { padding: 20px 18px; }
+            .dl-meta { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+            .reveal { opacity: 1; transform: none; }
+        }
+    </style>
+</head>
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5 14 9l6.5 2-6.5 2-2 6.5-2-6.5L3.5 11 10 9z"/><path d="M19 3v3M17.5 4.5h3"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></symbol>
+        <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+        <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></symbol>
+        <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+        <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="4"/><path d="M12 3v4"/><circle cx="12" cy="2.5" r="1"/><path d="M9 12.5h.01M15 12.5h.01M9.5 16.5h5"/></symbol>
+        <symbol id="i-rec" viewBox="0 0 24 24"><rect x="2.5" y="6" width="14" height="12" rx="3"/><path d="m16.5 10 5-3v10l-5-3z"/><circle cx="9" cy="12" r="2.2"/></symbol>
+        <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14"/><path d="M21 3 14.5 21l-4.5-7-7-4.5z"/></symbol>
+        <symbol id="i-usb" viewBox="0 0 24 24"><path d="M12 21V7"/><path d="m9 4 3-3 3 3"/><path d="M12 13l4-3V8"/><path d="M12 16l-4-3v-3"/><rect x="10.5" y="11" width="3" height="3" rx=".5"/><circle cx="16" cy="7" r="1"/><circle cx="8" cy="9" r="1"/></symbol>
+        <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.6V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.6 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.6 1z"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 20 6v6c0 4.5-3.4 8.4-8 9.5-4.6-1.1-8-5-8-9.5V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+    </svg>
+
+    <div class="ambient" aria-hidden="true">
+        <span class="blob b1"></span>
+        <span class="blob b2"></span>
+        <span class="blob b3"></span>
+        <span class="blob b4"></span>
+    </div>
+
+    <div class="app">
+        <header id="topbar" class="glass">
+            <a class="brand" href="https://lugui906.github.io/home/">TS <em>SPARK</em></a>
+            <span class="brand-sub">希沃助手 · 班级日常管理</span>
+            <div class="spacer"></div>
+            <a class="chip" href="#features">功能</a>
+            <a class="chip" href="#install">安装</a>
+            <a class="chip" href="#links">友情链接</a>
+        </header>
+
+        <div class="wrap">
+            <section class="hero">
+                <div>
+                    <div class="hero-badge"><svg class="i"><use href="#i-spark"/></svg>TS Soft 自研 · 面向希沃一体机</div>
+                    <h1>TS <em>SPARK</em><br>班级日常管理工具</h1>
+                    <p class="hero-sub">把下课留证、教室音量、课堂检测、迟到检测、班级记录与 AI 助手装进同一块触屏大屏。原生 Qt 6 界面，按用户安装，不弹 UAC，数据留在本机。</p>
+                    <div class="hero-meta">
+                        <span class="pill"><svg class="i"><use href="#i-check"/></svg>触屏优先 · 自适应 1280~4K</span>
+                        <span class="pill"><svg class="i"><use href="#i-check"/></svg>MSI 免管理员安装</span>
+                        <span class="pill"><svg class="i"><use href="#i-check"/></svg>7 个入口 + 2 个托盘常驻</span>
+                    </div>
+                    <div class="hero-actions">
+                        <a class="btn primary" href="#install"><svg class="i"><use href="#i-down"/></svg>获取安装包</a>
+                        <a class="btn" href="#features">查看功能</a>
+                    </div>
+                </div>
+
+                <div class="stage">
+                    <div class="screen">
+                        <div class="screen-bar"><span class="dot3"></span><span>TS SPARK · 启动器</span></div>
+                        <div class="screen-body">
+                            <div class="tile hot"><span class="ico"><svg class="i"><use href="#i-timer"/></svg></span><b>一键下课</b></div>
+                            <div class="tile"><svg class="i"><use href="#i-sound"/></svg><b>分贝检测</b></div>
+                            <div class="tile"><svg class="i"><use href="#i-eye"/></svg><b>课堂检测</b></div>
+                            <div class="tile"><svg class="i"><use href="#i-clock"/></svg><b>迟到检测</b></div>
+                            <div class="tile"><svg class="i"><use href="#i-bot"/></svg><b>AI 助手</b></div>
+                            <div class="tile"><svg class="i"><use href="#i-rec"/></svg><b>班级记录仪</b></div>
+                            <div class="tile"><svg class="i"><use href="#i-send"/></svg><b>上报班主任</b></div>
+                            <div class="tile"><svg class="i"><use href="#i-gear"/></svg><b>设置中心</b></div>
+                        </div>
+                        <div class="screen-foot">
+                            <span class="state"><span class="led"></span>就绪 · 托盘 AI 助手运行中</span>
+                            <span>2.3.0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="stats reveal">
+                <div class="stat glass"><b>8</b><span>启动器功能入口</span></div>
+                <div class="stat glass"><b>15 秒</b><span>一键下课自动录像</span></div>
+                <div class="stat glass"><b>60 秒</b><span>记录仪分段落盘</span></div>
+                <div class="stat glass"><b>0</b><span>管理员权限需求</span></div>
+            </section>
+
+            <section class="block glass reveal" id="features">
+                <div class="block-head"><svg class="i"><use href="#i-spark"/></svg><h2>功能一览</h2></div>
+                <p class="block-lead">围绕一节课的真实节奏设计：上课、巡查、下课、放学，每一步都有对应的工具。</p>
+                <div class="block-body">
+                    <div class="grid">
+                        <article class="card featured">
+                            <div class="icon"><svg class="i"><use href="#i-timer"/></svg></div>
+                            <h3>一键下课</h3>
+                            <p>桌面定格但不显示任何提示文字，任务栏时钟照常走，学生看不出被冻住。</p>
+                            <ul>
+                                <li>先截任务栏留证，自动裁掉时间区域</li>
+                                <li>立刻拍照，再录 15 秒摄像头视频</li>
+                                <li>把起身离开的过程完整留档</li>
+                            </ul>
+                        </article>
+                        <article class="card">
+                            <div class="icon"><svg class="i"><use href="#i-sound"/></svg></div>
+                            <h3>分贝检测</h3>
+                            <p>sounddevice 采集 + IEC 61672 A 加权，实时显示教室音量。</p>
+                            <ul>
+                                <li>安静环境一键校准，默认按 35 dB 定标</li>
+                                <li>读数不再偏高，偏差重装也还在</li>
+                                <li>可设阈值，自动触发课堂检测</li>
+                            </ul>
+                        </article>
+                        <article class="card featured">
+                            <div class="icon"><svg class="i"><use href="#i-eye"/></svg></div>
+                            <h3>课堂检测</h3>
+                            <p>定时拍照交给 Aaim，自动找出「不在座位上」的学生。</p>
+                            <ul>
+                                <li>固定间隔 / 随机 5~15 分钟 / 分贝触发</li>
+                                <li>座位图分析，位置报「第 N 排第 M 列」</li>
+                                <li>只报穿着描述，不记性别长相</li>
+                                <li>记录表格双击看原图，可整理成 MD / Excel</li>
+                            </ul>
+                        </article>
+                        <article class="card">
+                            <div class="icon"><svg class="i"><use href="#i-clock"/></svg></div>
+                            <h3>迟到检测</h3>
+                            <p>上课时间到了开始盯。前后两张照片一起交给 Aaim 对比，谁这中间才坐下就记一笔。</p>
+                            <ul>
+                                <li>座位坐标 + 穿着描述</li>
+                                <li>与课堂检测共用座位图</li>
+                            </ul>
+                        </article>
+                        <article class="card">
+                            <div class="icon"><svg class="i"><use href="#i-bot"/></svg></div>
+                            <h3>AI 助手</h3>
+                            <p>常驻系统托盘，主动提升到任务栏可见区，随时提问。</p>
+                            <ul>
+                                <li>「键盘」输入或「录音」说话</li>
+                                <li>面板不显示历史，回答自动复制</li>
+                                <li>可「看全文」，语音识别 60 秒上限</li>
+                            </ul>
+                        </article>
+                        <article class="card">
+                            <div class="icon"><svg class="i"><use href="#i-rec"/></svg></div>
+                            <h3>班级记录仪</h3>
+                            <p>屏幕与摄像头分别保存 MP4，每 60 秒落盘一段，拔电源最多丢 1 分钟。</p>
+                            <ul>
+                                <li>摄像头每 10 秒另存一张 JPG 快照</li>
+                                <li>课堂检测要拍照时自动让出摄像头</li>
+                                <li>屏幕录像不中断</li>
+                            </ul>
+                        </article>
+                        <article class="card">
+                            <div class="icon"><svg class="i"><use href="#i-send"/></svg></div>
+                            <h3>上报班主任</h3>
+                            <p>班长写内容，交给 Aaim 在后台用 QQ 发送，不抢鼠标键盘。</p>
+                        </article>
+                        <article class="card">
+                            <div class="icon"><svg class="i"><use href="#i-usb"/></svg></div>
+                            <h3>U 盘管理与设置中心</h3>
+                            <p>托盘常驻，右键安全弹出；只有弹出失败才提示占用程序。</p>
+                            <ul>
+                                <li>检测参数、座位图、阈值集中设置</li>
+                                <li>一键清空图片与视频，保留设置</li>
+                            </ul>
+                        </article>
+                    </div>
+
+                    <div class="note">
+                        <svg class="i"><use href="#i-shield"/></svg>
+                        <span><b>隐私与安全：</b>课堂检测 / 迟到检测的照片只放内存，不写日期目录；交给 AI 看图时临时写一个 jpg，调用完立刻删除。人物只报穿着描述（颜色、款式、图案），不记性别长相。记录仪每 60 秒落盘一段，相机借用标记文件协调摄像头，避免两个程序抢设备。</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="block glass reveal" id="design">
+                <div class="block-head"><svg class="i"><use href="#i-monitor"/></svg><h2>为教室大屏而做</h2></div>
+                <div class="block-body">
+                    <div class="grid">
+                        <article class="card">
+                            <div class="icon"><svg class="i"><use href="#i-monitor"/></svg></div>
+                            <h3>触屏原生界面</h3>
+                            <p>PySide6 / Qt 6 加系统原生控件，目标尺寸不小于 44px，主按钮 54~64px，留白充足避免误触，后排也看得清。</p>
+                        </article>
+                        <article class="card">
+                            <div class="icon"><svg class="i"><use href="#i-spark"/></svg></div>
+                            <h3>屏幕自适应缩放</h3>
+                            <p>以 1280 宽逻辑屏为基准等比缩放，小屏不溢出、4K 大屏不显得小。SVG 矢量图标随屏幕大小自动缩放。</p>
+                        </article>
+                        <article class="card">
+                            <div class="icon"><svg class="i"><use href="#i-lock"/></svg></div>
+                            <h3>按用户安装</h3>
+                            <p>双击 MSI 即可，不需要管理员权限、不弹 UAC，装到当前用户目录；开机自启只注册托盘 AI 助手与 U 盘管理。</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="block glass reveal" id="install">
+                <div class="block-head"><svg class="i"><use href="#i-down"/></svg><h2>安装与获取</h2></div>
+                <div class="block-body">
+                    <div class="install">
+                        <ol class="steps">
+                            <li><span class="num">1</span><div>双击 <b>TS SPARK.msi</b><small>按用户安装到 %LocalAppData%\Programs\TS SPARK，无需管理员权限</small></div></li>
+                            <li><span class="num">2</span><div>桌面自动生成 3 个快捷方式<small>TS SPARK、一键下课、课堂检测</small></div></li>
+                            <li><span class="num">3</span><div>开始菜单出现同名文件夹<small>开机自启：AI 助手托盘、U 盘管理托盘</small></div></li>
+                            <li><span class="num">4</span><div>卸载简单<small>控制面板「应用」里卸载，或 <code>msiexec /x {9C41F7B2-6E8D-4A25-83F1-7B4E2D95C08A}</code></small></div></li>
+                        </ol>
+                        <div class="dl-card">
+                            <h3>安装包信息</h3>
+                            <p>适配 Windows 10 / 11 与希沃一体机（AI 全面屏 X 系列 / 智慧黑板）。安装包由创作者与学校信息老师分发。</p>
+                            <div class="dl-meta">
+                                <div><span>文件</span><b>TS SPARK.msi</b></div>
+                                <div><span>版本</span><b>2.3.0</b></div>
+                                <div><span>体积</span><b>约 330 MB</b></div>
+                                <div><span>运行环境</span><b>Windows · Qt 6</b></div>
+                            </div>
+                            <a class="btn primary" href="mailto:Luguixiansheng@outlook.com?subject=%E8%8E%B7%E5%8F%96%20TS%20SPARK%20%E5%AE%89%E8%A3%85%E5%8C%85"><svg class="i"><use href="#i-down"/></svg>联系获取安装包</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="block glass reveal" id="links">
+                <div class="block-head"><svg class="i"><use href="#i-spark"/></svg><h2>友情链接</h2></div>
+                <div class="block-body">
+                    <div class="friend-grid">
+                        <a class="friend" href="https://lugui906.github.io/home/" target="_blank" rel="noopener">
+                            <span class="fi">TS</span><span><b>TS Soft 官网</b><small>lugui906.github.io/home</small></span><span class="arrow">→</span>
+                        </a>
+                        <a class="friend" href="https://lugui906.github.io/schoolnews/" target="_blank" rel="noopener">
+                            <span class="fi">闻</span><span><b>博颂学生新闻</b><small>lugui906.github.io/schoolnews</small></span><span class="arrow">→</span>
+                        </a>
+                        <a class="friend" href="https://lugui906.github.io/aaim-chat/" target="_blank" rel="noopener">
+                            <span class="fi">A</span><span><b>Aaim 网页版</b><small>lugui906.github.io/aaim-chat</small></span><span class="arrow">→</span>
+                        </a>
+                        <a class="friend" href="https://lugui906.github.io/aaimw/" target="_blank" rel="noopener">
+                            <span class="fi">A</span><span><b>Aaim Windows 版</b><small>lugui906.github.io/aaimw</small></span><span class="arrow">→</span>
+                        </a>
+                        <a class="friend" href="https://lugui906.github.io/aaiml/" target="_blank" rel="noopener">
+                            <span class="fi">A</span><span><b>Aaim Linux 版</b><small>lugui906.github.io/aaiml</small></span><span class="arrow">→</span>
+                        </a>
+                        <a class="friend" href="https://lugui906.github.io/aaima/" target="_blank" rel="noopener">
+                            <span class="fi">A</span><span><b>Aaim 手机版</b><small>lugui906.github.io/aaima</small></span><span class="arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer class="glass">
+            <div class="wrap foot">
+                <p>© 2026 TS Soft · TS SPARK 希沃助手 v2.3.0<br>创作者：Aaim + AI 编程社</p>
+                <div class="foot-links">
+                    <a href="https://lugui906.github.io/home/" target="_blank" rel="noopener">TS Soft 官网</a>
+                    <a href="https://lugui906.github.io/schoolnews/" target="_blank" rel="noopener">博颂学生新闻</a>
+                    <a href="mailto:Luguixiansheng@outlook.com">Luguixiansheng@outlook.com</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // 卡片跟随指针高光
+        document.addEventListener("pointermove", e => {
+            const card = e.target.closest && e.target.closest(".card");
+            if (!card) return;
+            const r = card.getBoundingClientRect();
+            card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+            card.style.setProperty("--my", (e.clientY - r.top) + "px");
+        }, { passive: true });
+
+        // 滚动入场
+        (function () {
+            const els = document.querySelectorAll(".reveal");
+            if (!("IntersectionObserver" in window)) {
+                els.forEach(el => el.classList.add("in"));
+                return;
+            }
+            const io = new IntersectionObserver(entries => {
+                entries.forEach(en => {
+                    if (en.isIntersecting) {
+                        en.target.classList.add("in");
+                        io.unobserve(en.target);
+                    }
+                });
+            }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+            els.forEach(el => io.observe(el));
+        })();
+
+        // 锚点平滑滚动
+        document.addEventListener("click", e => {
+            const a = e.target.closest('a[href^="#"]');
+            if (!a) return;
+            const id = a.getAttribute("href");
+            if (id.length > 1 && document.querySelector(id)) {
+                e.preventDefault();
+                document.querySelector(id).scrollIntoView({ behavior: "smooth" });
+            }
+        });
+    </script>
+</body>
+</html>
