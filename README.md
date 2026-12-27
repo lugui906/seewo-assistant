@@ -21,7 +21,9 @@
 | 本地视觉推理 | `qt/visions.py`, `qt/asr_local.py` | NanoDet 检人、MediaPipe FaceMesh 头姿、faster-whisper 本地语音识别 |
 | 下课留证与记录仪 | `qt/classover.py`, `qt/recorder.py` | 任务栏留证 + 15 秒录像、双路 MP4 分段落盘 |
 
-没有闭源插件、没有加密脚本、没有功能开关，开源版与安装包是同一份代码。
+没有闭源插件、没有加密脚本、没有功能开关。
+
+启动器（`qt/app.py` 的 `FEATURES`）完整列出 9 个入口，**课堂检测入口在开源版里默认显示，不做任何隐藏**；托盘菜单复用同一份清单。分发安装包的启动器入口如需精简，可直接删改 `FEATURES`，源码里课堂检测模块始终完整保留。
 
 ## 功能
 
