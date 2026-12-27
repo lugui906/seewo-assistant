@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+     stroke="#2B3A55" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 班级记录仪：录像机 + 录制点 -->
+  <rect x="2.5" y="6.5" width="13" height="11" rx="2"/>
+  <path d="M15.5 11l6-3.5v9L15.5 13z"/>
+  <circle cx="7" cy="12" r="2" fill="#EF4438" stroke="none"/>
+</svg>
